@@ -18,7 +18,7 @@ pipeline {
             steps {
                 echo 'Building Java application...'
                 bat'mvnw.cmd clean package'
-'
+
             }
         }
 
