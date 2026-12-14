@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+    }
+
     environment {
         DOCKER_IMAGE = "hemchandgowdaaiml/maven3"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
@@ -17,15 +21,14 @@ pipeline {
         stage('Application Build') {
             steps {
                 echo 'Building Java application...'
-                bat'mvnw.cmd clean package'
-
+                bat 'mvn clean package'
             }
         }
 
         stage('Docker Image Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t hemchandgowdaaiml/maven3:build-%BUILD_NUMBER% .'
+                bat 'docker build -t %DOCKER_IMAGE%:%IMAGE_TAG% .'
             }
         }
 
