@@ -17,7 +17,7 @@ pipeline {
         stage('Application Build') {
             steps {
                 echo 'Building Java application...'
-                bat 'bat 'mvnw.cmd clean package'
+                bat'mvnw.cmd clean package'
 '
             }
         }
